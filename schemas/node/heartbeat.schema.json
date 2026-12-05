@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turnstilemc.net/protocol/v1/node/heartbeat.schema.json",
+  "title": "NodeHeartbeat",
+  "description": "Payload of topic node.lifecycle (type node.heartbeat). The same fields are mirrored in the Redis hash tmc:v1:node:{id} (EX 15, refreshed every 5 s).",
+  "type": "object",
+  "required": ["node", "role", "state", "version", "startedAt", "sentAt"],
+  "properties": {
+    "node": { "$ref": "../envelope.schema.json#/$defs/nodeId" },
+    "role": { "enum": ["PROXY", "BACKEND", "SERVICE"] },
+    "state": { "enum": ["STARTING", "READY", "DRAINING", "STOPPING"] },
+    "version": { "type": "string", "minLength": 1, "description": "SemVer of the emitting software." },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "sentAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}

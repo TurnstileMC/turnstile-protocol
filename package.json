@@ -1,0 +1,15 @@
+{
+  "name": "turnstile-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TurnstileMC wire contracts: JSON Schemas and golden fixtures.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

@@ -1,0 +1,2 @@
+{"case":"drain","envelope":{"id":"01938c4e-7a00-7000-8000-000000000020","type":"node.command","schemaVersion":1,"source":"dispatch-1","occurredAt":"2026-12-04T12:00:00Z","seq":20,"payload":{"target":"backstage-1","action":"DRAIN","reason":"maintenance"}}}
+{"case":"resume with empty reason","envelope":{"id":"01938c4e-7a00-7000-8000-000000000021","type":"node.command","schemaVersion":1,"source":"dispatch-1","occurredAt":"2026-12-04T12:00:00Z","seq":21,"payload":{"target":"backstage-1","action":"RESUME","reason":""}}}

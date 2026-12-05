@@ -1,0 +1,4 @@
+{
+  "node.lifecycle": { "type": "node.heartbeat", "payloadSchema": "schemas/node/heartbeat.schema.json" },
+  "node.control": { "type": "node.command", "payloadSchema": "schemas/node/command.schema.json" }
+}

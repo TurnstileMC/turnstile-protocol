@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turnstilemc.net/protocol/v1/node/command.schema.json",
+  "title": "NodeCommand",
+  "description": "Payload of topic node.control (type node.command). Only the node whose id equals target acts on it.",
+  "type": "object",
+  "required": ["target", "action", "reason"],
+  "properties": {
+    "target": { "$ref": "../envelope.schema.json#/$defs/nodeId" },
+    "action": { "enum": ["DRAIN", "RESUME"] },
+    "reason": { "type": "string" }
+  },
+  "additionalProperties": true
+}
