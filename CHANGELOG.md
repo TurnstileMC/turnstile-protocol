@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The protocol MAJOR equals the `v1` in
 Redis key and channel names (`tmc:v1:`).
 
+## [Unreleased]
+
+### Added
+- `economy.transfer` durable topic: `schemas/economy/transfer.schema.json` and fixtures.
+- Redis Streams transport for DURABLE topics (stream key, `envelope` field, consumer groups,
+  dead-letter stream) documented in the README; `topics.json` records each topic's `delivery`.
+- `npm run validate` fails when a topic has no `valid.jsonl`.
+
+### Changed
+- `seq` is documented as per producer and reset on restart; consumers deduplicate on `id`.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://turnstilemc.net/protocol/v1/envelope.schema.json",
   "title": "Envelope",
-  "description": "Wire envelope wrapping every TurnstileMC Redis message (channel tmc:v1:ps:<topic>). Consumers MUST ignore unknown properties.",
+  "description": "Wire envelope wrapping every TurnstileMC Redis message: Pub/Sub channel tmc:v1:ps:<topic> (EPHEMERAL) or field 'envelope' of a Redis Stream entry in tmc:v1:st:<topic> (DURABLE). Consumers MUST ignore unknown properties.",
   "type": "object",
   "required": ["id", "type", "schemaVersion", "source", "occurredAt", "seq", "payload"],
   "properties": {
@@ -11,7 +11,7 @@
     "schemaVersion": { "type": "integer", "minimum": 1 },
     "source": { "$ref": "#/$defs/nodeId" },
     "occurredAt": { "type": "string", "format": "date-time" },
-    "seq": { "type": "integer", "minimum": 0, "description": "Per-source monotonic sequence." },
+    "seq": { "type": "integer", "minimum": 0, "description": "Monotonic per producer (one node may run several producers) and reset on restart; diagnostic only. Deduplicate on id, never on seq." },
     "payload": { "type": "object" }
   },
   "additionalProperties": true,

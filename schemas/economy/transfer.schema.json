@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turnstilemc.net/protocol/v1/economy/transfer.schema.json",
+  "title": "LedgerTransfer",
+  "description": "Payload of durable topic economy.transfer (type economy.transfer): one committed ledger transfer. Delivered at least once; deduplicate on the envelope id or txId.",
+  "type": "object",
+  "required": ["txId", "from", "to", "currency", "amount", "reason", "actor"],
+  "properties": {
+    "txId": { "type": "string", "format": "uuid" },
+    "from": { "$ref": "#/$defs/account" },
+    "to": { "$ref": "#/$defs/account" },
+    "currency": { "type": "string", "pattern": "^[a-z0-9_-]{1,16}$" },
+    "amount": { "type": "integer", "minimum": 1, "description": "Minor units." },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "actor": { "type": "string", "minLength": 1, "maxLength": 64 }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "account": {
+      "type": "string",
+      "description": "guest:<uuid> or system:<code>.",
+      "pattern": "^(guest:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|system:[a-z0-9][a-z0-9_-]{0,63})$"
+    }
+  }
+}

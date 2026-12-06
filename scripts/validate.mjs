@@ -25,6 +25,14 @@ let failures = 0;
 let checked = 0;
 for (const [topic, spec] of Object.entries(topics)) {
   const payload = ajv.getSchema(schemas[spec.payloadSchema].$id);
+  if (!existsSync(join(root, `fixtures/${topic}/valid.jsonl`))) {
+    failures++;
+    console.error(`FAIL topic ${topic} has no fixtures/${topic}/valid.jsonl`);
+  }
+  if (!["EPHEMERAL", "DURABLE"].includes(spec.delivery)) {
+    failures++;
+    console.error(`FAIL topic ${topic} needs delivery EPHEMERAL or DURABLE`);
+  }
   for (const kind of ["valid", "forward-compat", "invalid"]) {
     const file = `fixtures/${topic}/${kind}.jsonl`;
     if (!existsSync(join(root, file))) continue;
