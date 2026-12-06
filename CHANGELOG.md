@@ -14,6 +14,8 @@ Redis key and channel names (`tmc:v1:`).
 - Redis Streams transport for DURABLE topics (stream key, `envelope` field, consumer groups,
   dead-letter stream) documented in the README; `topics.json` records each topic's `delivery`.
 - `npm run validate` fails when a topic has no `valid.jsonl`.
+- Invalid fixtures for wrong JSON types (numbers as strings and the reverse) and out-of-range text
+  fields; consumers must not coerce types.
 
 ### Changed
 - `seq` is documented as per producer and reset on restart; consumers deduplicate on `id`.
