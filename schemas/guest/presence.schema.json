@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://turnstilemc.net/protocol/v1/guest/presence.schema.json",
+  "title": "GuestPresence",
+  "description": "Payload of topic guest.presence (type guest.presence): a guest joined the network, moved to another backend, or left. Lossy; the current location of an online guest is also kept in the Redis hash tmc:v1:guest:<uuid>:loc (fields proxy, username, server; expires after 60 s unless refreshed).",
+  "type": "object",
+  "required": ["guest", "username", "change", "proxy"],
+  "properties": {
+    "guest": { "type": "string", "format": "uuid" },
+    "username": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "change": { "enum": ["JOINED", "MOVED", "LEFT"] },
+    "proxy": { "$ref": "../envelope.schema.json#/$defs/nodeId" },
+    "server": { "type": ["string", "null"], "description": "Backend server name; null when not on a backend." }
+  },
+  "additionalProperties": true
+}

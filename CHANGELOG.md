@@ -9,6 +9,8 @@ Redis key and channel names (`tmc:v1:`).
 
 ### Added
 - `economy.transfer` durable topic: `schemas/economy/transfer.schema.json` and fixtures.
+- `guest.presence` topic (JOINED, MOVED, LEFT): `schemas/guest/presence.schema.json` and fixtures; the
+  location hash `tmc:v1:guest:<uuid>:loc` is described in the schema.
 - Redis Streams transport for DURABLE topics (stream key, `envelope` field, consumer groups,
   dead-letter stream) documented in the README; `topics.json` records each topic's `delivery`.
 - `npm run validate` fails when a topic has no `valid.jsonl`.

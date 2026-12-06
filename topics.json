@@ -1,5 +1,6 @@
 {
   "node.lifecycle": {"type": "node.heartbeat", "payloadSchema": "schemas/node/heartbeat.schema.json", "delivery": "EPHEMERAL"},
   "node.control": {"type": "node.command", "payloadSchema": "schemas/node/command.schema.json", "delivery": "EPHEMERAL"},
-  "economy.transfer": {"type": "economy.transfer", "payloadSchema": "schemas/economy/transfer.schema.json", "delivery": "DURABLE"}
+  "economy.transfer": {"type": "economy.transfer", "payloadSchema": "schemas/economy/transfer.schema.json", "delivery": "DURABLE"},
+  "guest.presence": {"type": "guest.presence", "payloadSchema": "schemas/guest/presence.schema.json", "delivery": "EPHEMERAL"}
 }
